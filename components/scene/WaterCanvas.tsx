@@ -373,5 +373,5 @@ export default function WaterCanvas({ introRef, energyRef, onReadyChange }: Prop
     };
   }, [introRef, energyRef, onReadyChange]);
 
-  return <div ref={containerRef} className="absolute inset-0 touch-none" />;
+  return <div ref={containerRef} className="absolute inset-0 touch-pinch-zoom" />;
 }
