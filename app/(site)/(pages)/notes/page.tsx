@@ -19,13 +19,17 @@ export default async function NotesPage() {
           <li key={`${note.title}-${i}`} className="surface group relative p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="ink font-display text-lg font-semibold tracking-[-0.02em] sm:text-xl">
+                {note.cover && (
+                  <p className="ink-accent mb-2 pr-[0.08em] font-serif text-base italic sm:text-lg">{note.cover}</p>
+                )}
+                <h2 className="font-display text-lg font-semibold tracking-[-0.02em] sm:text-xl">
+                  {/* The stretched link sits outside `.ink`: its hover filter would trap the overlay inside the title. */}
                   {note.href ? (
                     <Link href={note.href} className="after:absolute after:inset-0 after:rounded-[inherit]">
-                      {note.title}
+                      <span className="ink">{note.title}</span>
                     </Link>
                   ) : (
-                    note.title
+                    <span className="ink">{note.title}</span>
                   )}
                 </h2>
                 <p className="ink-soft mt-1.5 text-sm leading-relaxed">{note.text}</p>
