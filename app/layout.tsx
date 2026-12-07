@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import Totoro from "@/components/Totoro";
-import RevealObserver from "@/components/RevealObserver";
+import { Instrument_Serif, Plus_Jakarta_Sans, Syne } from "next/font/google";
+import { themeColors, themeScript } from "@/lib/theme";
 import "./globals.css";
 
-const nunito = Nunito({
+const syne = Syne({ subsets: ["latin"], variable: "--font-syne", display: "swap" });
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
 });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -19,36 +20,35 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Eseoghene | Developer & AI Enthusiast",
-    template: "%s — Eseoghene",
+    default: "Eseoghene Otuaga — Developer, Foodie & Chess Player",
+    template: "%s — Eseoghene Otuaga",
   },
   description:
-    "Eseoghene Christine Otuaga: AI enthusiast, developer, and problem solver. Projects, notes, chess, and marshmallows.",
+    "Eseoghene Christine Otuaga: developer and AI enthusiast building useful, playful things. Projects, notes, chess, and marshmallows.",
   openGraph: {
-    title: "Eseoghene | Developer & AI Enthusiast",
-    description: "AI enthusiast, developer, and problem solver.",
+    title: "Eseoghene Otuaga — Developer, Foodie & Chess Player",
+    description: "Developer and AI enthusiast building useful, playful things.",
     images: [{ url: "/ghibli.jpg", width: 1024, height: 1024, alt: "Eseoghene's portrait" }],
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eaf4ec",
+  themeColor: themeColors.dark,
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={nunito.className} data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      data-theme="dark"
+      className={`${syne.variable} ${instrumentSerif.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
+    >
       <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <Totoro />
-        <RevealObserver />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {children}
       </body>
     </html>
   );

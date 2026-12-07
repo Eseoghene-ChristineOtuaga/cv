@@ -1,15 +1,18 @@
 import type { NextConfig } from "next";
 
-const oldPages: Record<string, string> = {
+const movedPages: Record<string, string> = {
   "/index.html": "/",
   "/projects.html": "/projects",
-  "/marshmallows.html": "/marshmallows",
-  "/Marshmallows.html": "/marshmallows",
+  "/marshmallows.html": "/fun",
+  "/Marshmallows.html": "/fun",
   "/notes.html": "/notes",
-  "/chess.html": "/chess",
+  "/chess.html": "/fun",
   "/contact.html": "/contact",
   "/MyMentors&Guides.html": "/notes/mentors-and-guides",
   "/MyMentors%26Guides.html": "/notes/mentors-and-guides",
+  // Folded into the Fun page in the water & garden redesign.
+  "/marshmallows": "/fun",
+  "/chess": "/fun",
 };
 
 const nextConfig: NextConfig = {
@@ -24,7 +27,7 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "5mb" },
   },
   async redirects() {
-    return Object.entries(oldPages).map(([source, destination]) => ({
+    return Object.entries(movedPages).map(([source, destination]) => ({
       source,
       destination,
       permanent: true,

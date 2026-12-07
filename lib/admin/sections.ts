@@ -43,7 +43,7 @@ export const sections = {
     label: "Skills",
     singular: "skill",
     titleField: "title",
-    paths: ["/"],
+    paths: ["/projects"],
     fields: [
       { name: "title", label: "Title", kind: "text", required: true },
       { name: "icon", label: "Icon", kind: "icon" },
@@ -57,7 +57,7 @@ export const sections = {
     titleField: "label",
     paths: ["/"],
     fields: [
-      { name: "label", label: "Label", kind: "text", required: true, hint: "Shown under the intro on the home page." },
+      { name: "label", label: "Label", kind: "text", required: true, hint: "Rotates through the tagline on the home page, e.g. Chess Player." },
       { name: "icon", label: "Icon", kind: "icon" },
     ],
   },
@@ -65,7 +65,7 @@ export const sections = {
     label: "Notes",
     singular: "note",
     titleField: "title",
-    paths: ["/notes"],
+    paths: ["/notes", "/notes/mentors-and-guides"],
     fields: [
       { name: "title", label: "Title", kind: "text", required: true },
       { name: "text", label: "Summary", kind: "textarea" },
@@ -75,16 +75,16 @@ export const sections = {
     ],
   },
   hobbies: {
-    label: "Marshmallows",
+    label: "Fun",
     singular: "hobby",
     titleField: "title",
-    paths: ["/marshmallows"],
+    paths: ["/fun"],
     fields: [
       { name: "title", label: "Title", kind: "text", required: true },
       { name: "icon", label: "Icon", kind: "icon" },
       { name: "text", label: "Description", kind: "textarea" },
       { name: "tags", label: "Tags", kind: "list", hint: "Separate with commas" },
-      { name: "special", label: "Pink marshmallow card", kind: "checkbox" },
+      { name: "special", label: "Marshmallow card (pink, with the marshmallow rain button)", kind: "checkbox" },
     ],
   },
 } satisfies Record<string, Section>;

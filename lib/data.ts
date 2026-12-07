@@ -3,40 +3,32 @@ import {
   FaBookOpen,
   FaBrain,
   FaChartBar,
-  FaChartLine,
   FaChess,
   FaChessBoard,
   FaChessKnight,
   FaCloud,
   FaCode,
   FaDribbble,
-  FaFilm,
   FaFutbol,
   FaGithub,
   FaGlobe,
   FaHeart,
   FaInstagram,
-  FaJs,
   FaLinkedin,
   FaMugHot,
-  FaPython,
-  FaReact,
   FaRobot,
   FaStar,
   FaTwitter,
   FaUtensils,
-  FaWind,
   FaYoutube,
 } from "react-icons/fa6";
 
 export type Social = { label: string; href: string; icon: IconType };
 
 export const navLinks = [
-  { href: "/", label: "Me" },
   { href: "/projects", label: "Projects" },
-  { href: "/marshmallows", label: "Marshmallows" },
   { href: "/notes", label: "Notes" },
-  { href: "/chess", label: "Chess" },
+  { href: "/fun", label: "Fun" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -52,8 +44,9 @@ export const chessProfile = "https://www.chess.com/member/mhizdar";
 export const interests = [
   { label: "Chess Player", icon: FaChess },
   { label: "Foodie", icon: FaMugHot },
+  { label: "AI Enthusiast", icon: FaRobot },
   { label: "Marshmallow Lover", icon: FaHeart },
-  { label: "Anime Watcher", icon: FaFilm },
+  { label: "Problem Solver", icon: FaBrain },
 ];
 
 export const skills = [
@@ -81,16 +74,6 @@ export const skills = [
     text: "Chess taught me to think several moves ahead. I bring that same strategic patience to every coding challenge.",
     pills: ["Algorithms", "Data Structures", "Systems Thinking"],
   },
-];
-
-export const workflow = [
-  { label: "Python", tip: "Write logic & data pipelines", icon: FaPython, className: "wf-py" },
-  { label: "Gemini API", tip: "Add AI reasoning", icon: FaBrain, className: "wf-gemini" },
-  { label: "Streamlit", tip: "Prototype fast", icon: FaChartLine, className: "wf-sl" },
-  { label: "React", tip: "Build the real UI", icon: FaReact, className: "wf-react" },
-  { label: "JavaScript", tip: "Bring it to life", icon: FaJs, className: "wf-js" },
-  { label: "GitHub", tip: "Version & collaborate", icon: FaGithub, className: "wf-gh" },
-  { label: "Vercel", tip: "Ship it to the world", icon: FaWind, className: "wf-vercel" },
 ];
 
 export type Project = {
@@ -125,6 +108,13 @@ export const projects: Project[] = [
     tags: ["JavaScript", "Data Viz", "Chess API"],
     cover: "Chess Analytics — Coming Soon",
     status: "In Progress",
+  },
+  {
+    title: "Waters & Garden 3D",
+    text: "This site: GPU-simulated dark water with Three.js shaders, and a sunlit SVG garden with a cursor-following dove.",
+    tags: ["Three.js", "GLSL", "GSAP", "Next.js"],
+    cover: "Waters & Garden",
+    status: "You're looking at it",
   },
 ];
 
