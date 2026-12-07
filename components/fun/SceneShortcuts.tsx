@@ -20,13 +20,14 @@ const scenes: { theme: Theme; title: string; text: string; glyph: string }[] = [
   },
 ];
 
-/** Jumps to the home page in the chosen theme and replays its intro. */
+/** Jumps to the home page in the chosen theme and replays its intro (and the garden's growth). */
 export default function SceneShortcuts() {
   const router = useRouter();
-  const { homeIntroDueRef } = useScene();
+  const { homeIntroDueRef, replayBloom } = useScene();
 
   const open = (theme: Theme) => {
     setTheme(theme);
+    if (theme === "light") replayBloom();
     homeIntroDueRef.current = true;
     router.push("/");
   };
